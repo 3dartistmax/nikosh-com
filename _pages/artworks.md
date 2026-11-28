@@ -8,7 +8,8 @@ layout: single
 <input id="artwork-filter" class="artwork-filter" type="search" placeholder="Search by title or description..." aria-label="Search the gallery">
 
 <div class="artwork-grid" id="artwork-grid">
-{% for artwork in site.artworks %}
+{% assign artworks_by_date = site.artworks | sort: "date" | reverse %}
+{% for artwork in artworks_by_date %}
   <figure class="artwork-card" data-artwork-search="{{ artwork.title | append: ' ' | append: artwork.description | downcase | escape }}">
     {% if artwork.image %}
     <a href="{{ artwork.image | relative_url }}" class="artwork-card__link" data-lightbox>
@@ -18,6 +19,7 @@ layout: single
     <figcaption>
       <a href="{{ artwork.url | relative_url }}"><strong>{{ artwork.title }}</strong></a>
       {% if artwork.description %}<br><small>{{ artwork.description }}</small>{% endif %}
+      {% if artwork.date %}<br><small>{{ artwork.date | date: "%B %d, %Y" }}</small>{% endif %}
     </figcaption>
   </figure>
 {% endfor %}
